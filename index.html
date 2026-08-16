@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Casamento | Geraldo & Fatima</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Arquivo CSS Customizado -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans-body min-h-screen flex flex-col justify-between">
+<!-- Adicione esta tag dentro da seção <head> do seu index.html -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- NAVBAR TRANSPARENTE -->
+<header class="absolute top-0 left-0 w-full z-40 bg-transparent">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+        <!-- Logo -->
+        <a href="#" onclick="showTab('inicio')" class="font-cursive text-3xl font-bold transition-colors">
+            Geraldo & Fatima
+        </a>
+        
+        <!-- Links de Navegação -->
+        <nav class="flex items-center space-x-1 sm:space-x-3 text-xs sm:text-sm font-medium mt-2 sm:mt-0">
+            <button onclick="showTab('inicio')" class="nav-btn px-3 py-1.5 transition" id="btn-inicio">Início</button>
+            <button onclick="showTab('historia')" class="nav-btn px-3 py-1.5 transition" id="btn-historia">Nossa História</button>
+            <button onclick="showTab('dicas')" class="nav-btn px-3 py-1.5 transition" id="btn-dicas">Dicas & Local</button>
+            <button onclick="showTab('rsvp')" class="nav-btn px-3 py-1.5 transition" id="btn-rsvp">Confirmar Presença</button>
+            <button onclick="showTab('mensagens')" class="nav-btn px-3 py-1.5 transition" id="btn-mensagens">Mensagens</button>
+            <!-- Botão dos Noivos -->
+            <button onclick="showTab('admin')" class="nav-btn px-3 py-1.5 transition" id="btn-admin">
+                Noivos
+            </button>
+        </nav>
+    </div>
+</header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow">
+
+        <!-- ABA 1: INÍCIO -->
+        <section id="tab-inicio" class="tab-content">
+            <div class="aba-inicio text-white text-center py-28 sm:py-36 px-4 relative flex flex-col justify-center items-center">
+                <div class="max-w-3xl mx-auto relative z-10">
+                    <span class="uppercase tracking-[0.25em] text-amber-200/90 text-xs sm:text-sm mb-4 block font-light">Convidamos você para celebrar o nosso amor</span>
+                    <h1 class="font-cursive text-6xl sm:text-8xl mb-6 drop-shadow-md">Geraldo & Fatima</h1>
+                    <p class="font-serif-title italic text-lg sm:text-2xl text-slate-100 max-w-xl mx-auto leading-relaxed">"O amor tudo sofre, tudo crê, tudo espera, tudo suporta."</p>
+                    <div class="mt-10 inline-flex items-center gap-2.5 bg-black/40 backdrop-blur-md px-6 py-2.5 rounded-full border border-white/20 text-xs sm:text-sm tracking-wide">
+                        <i class="fa-regular fa-calendar text-amber-300"></i> 26 de Setembro de 2026 • Capela São Judas Tadeu
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contagem Regressiva -->
+            <div class="max-w-4xl mx-auto -mt-12 px-4 relative z-20">
+                <div class="bg-white/95 backdrop-blur-md rounded-2xl shadow-xl p-6 sm:p-8 border border-slate-100 text-center">
+                    <h3 class="font-serif-title text-xl text-slate-800 mb-6 font-semibold">Contagem Regressiva para o Grande Dia</h3>
+                    <div class="grid grid-cols-4 gap-2 sm:gap-6 max-w-md mx-auto" id="countdown">
+                        <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-100"><span id="days" class="block text-2xl sm:text-4xl font-bold text-blue-900">00</span><span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">Dias</span></div>
+                        <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-100"><span id="hours" class="block text-2xl sm:text-4xl font-bold text-blue-900">00</span><span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">Horas</span></div>
+                        <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-100"><span id="minutes" class="block text-2xl sm:text-4xl font-bold text-blue-900">00</span><span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">Min</span></div>
+                        <div class="bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-100"><span id="seconds" class="block text-2xl sm:text-4xl font-bold text-blue-900">00</span><span class="text-[10px] sm:text-xs text-slate-400 uppercase tracking-wider font-semibold">Seg</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ATALHOS PARA OUTRAS ABAS -->
+            <div class="max-w-5xl mx-auto py-16 px-4">
+                <div class="text-center mb-10">
+                    <h3 class="font-serif-title text-2xl sm:text-3xl text-slate-900">Explore Nosso Site</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Acesse as principais seções do nosso grande dia</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div onclick="showTab('historia')" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300 cursor-pointer group text-center">
+                        <div class="w-14 h-14 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h4 class="font-serif-title text-lg font-bold text-slate-800 mb-2">Nossa História</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">Descubra como nos conhecemos e os passos da nossa jornada de amor.</p>
+                        <span class="text-xs font-semibold text-blue-900 group-hover:underline">Ler História &rarr;</span>
+                    </div>
+
+                    <div onclick="showTab('dicas')" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300 cursor-pointer group text-center">
+                        <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h4 class="font-serif-title text-lg font-bold text-slate-800 mb-2">Dicas & Local</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">Informações da Capela São Judas Tadeu, traje e recepção.</p>
+                        <span class="text-xs font-semibold text-blue-900 group-hover:underline">Ver Dicas &rarr;</span>
+                    </div>
+
+                    <div onclick="showTab('rsvp')" class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300 cursor-pointer group text-center">
+                        <div class="w-14 h-14 bg-blue-50 text-blue-900 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <h4 class="font-serif-title text-lg font-bold text-slate-800 mb-2">Confirmar Presença</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4">Abra seu convite virtual e confirme a presença do seu grupo.</p>
+                        <span class="text-xs font-semibold text-blue-900 group-hover:underline">Confirmar Agora &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 2: NOSSA HISTÓRIA -->
+<section id="tab-historia" class="tab-content hidden pt-28 pb-16 px-4 max-w-4xl mx-auto">
+    
+    <!-- Cabeçalho -->
+    <div class="text-center mb-12">
+        <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">Escrita por Deus</span>
+        <h2 class="font-serif-title text-4xl text-blue-900 font-bold mb-3">Nossa História</h2>
+        <p class="text-sm text-slate-500 max-w-lg mx-auto">A jornada de fé e amor que nos trouxe até o dia mais especial de nossas vidas.</p>
+    </div>
+
+    <!-- Linha do Tempo -->
+    <div class="space-y-12 relative before:absolute before:inset-0 before:left-1/2 before:-translate-x-1/2 before:w-0.5 before:bg-blue-100">
+        
+        <!-- Ponto 1: O Encontro -->
+        <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="w-full md:w-1/2 md:text-right">
+                <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">O Começo</span>
+                <h3 class="font-serif-title text-xl text-slate-800 font-bold mb-2">Guiados por Deus</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Nossa história começou de uma forma simples, mas guiada por Deus. Até então, nós nunca havíamos nos visto. Foi um amigo em comum que, sabendo do desejo que ambos carregávamos no coração de encontrar alguém especial para compartilhar a vida, decidiu nos apresentar.
+                </p>
+            </div>
+            <div class="w-10 h-10 bg-blue-900 text-amber-300 rounded-full flex items-center justify-center text-sm z-10 shadow-md">
+                <i class="fa-solid fa-hands-praying"></i>
+            </div>
+            <div class="w-full md:w-1/2"></div>
+        </div>
+
+        <!-- Ponto 2: O Convite -->
+        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between gap-8">
+            <div class="w-full md:w-1/2 md:text-left">
+                <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">Após 3 Meses</span>
+                <h3 class="font-serif-title text-xl text-slate-800 font-bold mb-2">Construindo um Lar</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Começamos a conversar e, em pouco tempo, percebemos que existia algo diferente entre nós. Após apenas três meses, veio o convite para construirmos um lar juntos. Era o início de uma jornada de descobertas, aprendizado e cumplicidade.
+                </p>
+            </div>
+            <div class="w-10 h-10 bg-blue-900 text-amber-300 rounded-full flex items-center justify-center text-sm z-10 shadow-md">
+                <i class="fa-solid fa-house"></i>
+            </div>
+            <div class="w-full md:w-1/2"></div>
+        </div>
+
+        <!-- Ponto 3: Fortalecimento -->
+        <div class="relative flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="w-full md:w-1/2 md:text-right">
+                <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">Crescimento & Amor</span>
+                <h3 class="font-serif-title text-xl text-slate-800 font-bold mb-2">Fortalecendo os Laços</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Com o passar dos dias, fomos nos conhecendo melhor, aprendendo um com o outro, fortalecendo nossa amizade e, acima de tudo, nosso amor. Cada momento vivido confirmou que Deus havia escrito essa história muito antes de nós imaginarmos.
+                </p>
+            </div>
+            <div class="w-10 h-10 bg-amber-500 text-white rounded-full flex items-center justify-center text-sm z-10 shadow-md">
+                <i class="fa-solid fa-heart"></i>
+            </div>
+            <div class="w-full md:w-1/2"></div>
+        </div>
+
+        <!-- Ponto 4: O Matrimônio -->
+        <div class="relative flex flex-col md:flex-row-reverse items-center justify-between gap-8">
+            <div class="w-full md:w-1/2 md:text-left">
+                <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">O Grande Passo</span>
+                <h3 class="font-serif-title text-xl text-slate-800 font-bold mb-2">O Sacramento do Matrimônio</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Hoje, de mãos dadas e com o coração cheio de gratidão, damos mais um passo importante: receber o sacramento do matrimônio e celebrar, diante de Deus e das pessoas que amamos, a aliança que escolhemos viver para sempre.
+                </p>
+            </div>
+            <div class="w-10 h-10 bg-blue-900 text-amber-300 rounded-full flex items-center justify-center text-sm z-10 shadow-md">
+                <i class="fa-solid fa-ring"></i>
+            </div>
+            <div class="w-full md:w-1/2"></div>
+        </div>
+
+    </div>
+
+    <!-- Destaque Final -->
+    <div class="mt-16 text-center max-w-xl mx-auto bg-amber-50/70 border border-amber-200/80 p-6 sm:p-8 rounded-2xl shadow-sm">
+        <i class="fa-solid fa-quote-left text-2xl text-amber-500 mb-3 block"></i>
+        <p class="font-serif-title italic text-lg sm:text-xl text-slate-800">
+            "Porque, para mim, ele é um verdadeiro presente de Deus."
+        </p>
+        <p class="font-serif-title text-lg sm:text-xl text-slate-800">
+            - Fatima de Oliveira
+        </p>
+    </div>
+
+</section>
+
+        <!-- ABA 3: DICAS & INFORMAÇÕES -->
+<section id="tab-dicas" class="tab-content hidden py-16 px-4 max-w-6xl mx-auto">
+    
+    <!-- Cabeçalho da Seção -->
+    <div class="text-center mb-12">
+        <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">Guia para os Convidados</span>
+        <h2 class="font-serif-title text-4xl text-blue-900 font-bold mb-3">Dicas & Informações</h2>
+        <p class="text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">Preparamos tudo com muito carinho para que você aproveite cada segundo do nosso grande dia!</p>
+    </div>
+
+    <!-- Grid de Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- CARD 1: Local e Horário -->
+<div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between">
+    <div>
+        <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Local & Horário</h3>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+            <strong class="text-slate-800">Capela São Judas Tadeu</strong><br>
+            Rua João Samuel de Carvalho, nº 330<br>
+            Barão de Cocais - MG<br><br>
+            A cerimônia iniciará pontualmente às <strong>16:00h</strong>.
+        </p>
+    </div>
+    <div class="pt-4 border-t border-slate-100 flex gap-2">
+        <!-- Google Maps com Endereço Exato -->
+        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Samuel+de+Carvalho+330+Bar%C3%A3o+de+Cocais+MG" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 border border-slate-200/60">
+            <i class="fa-solid fa-map text-amber-500"></i> Google Maps
+        </a>
+        <!-- Waze com Endereço Exato -->
+        <a href="https://waze.com/ul?q=Rua%20Jo%C3%A3o%20Samuel%20de%20Carvalho%20330%20Bar%C3%A3o%20de%20Cocais%20MG&navigate=yes" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-blue-50 hover:bg-blue-100 text-blue-900 text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center justify-center gap-1.5 border border-blue-100">
+            <i class="fa-solid fa-route text-blue-600"></i> Waze
+        </a>
+    </div>
+</div>
+
+        <!-- CARD 2: Traje Recomendado -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300">
+            <div class="w-12 h-12 bg-blue-50 text-blue-900 rounded-xl flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Traje Recomendado</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Sugerimos o traje <strong>Passeio Completo / Social</strong>.<br><br>
+                ✨ <strong>Dica da Noiva:</strong> Teremos áreas de jardim, então saltos bloco ou mais largos garantirão mais conforto. Lembrando que a cor branca é reservada para a noiva! 😉
+            </p>
+        </div>
+
+        <!-- CARD 3: Estacionamento -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300">
+            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Estacionamento</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                O local conta com <strong>estacionamento privativo e gratuito</strong> com equipe de segurança durante todo o evento.<br><br>
+                🚗 Caso pretenda brindar e comemorar com drinks, sugerimos utilizar serviços de aplicativo (Uber/99).
+            </p>
+        </div>
+
+        <!-- CARD 4: Cerimônia Desconectada -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300">
+            <div class="w-12 h-12 bg-rose-50 text-rose-500 rounded-xl flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-camera-retro"></i>
+            </div>
+            <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Momento Desconectado</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Queremos ver o seu rosto e sorriso! Pedimos gentilmente que <strong>evite colocar celulares no corredor</strong> durante a entrada dos noivos, garantindo que nossos fotógrafos capturem o momento perfeitamente.
+            </p>
+        </div>
+
+        <!-- CARD 5: Mimo / PIX aos Noivos -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between">
+            <div>
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-gift"></i>
+                </div>
+                <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Mimo aos Noivos</h3>
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">
+                    Sua presença é o nosso maior presente! Caso deseje nos abençoar com um carinho para nossa Lua de Mel:
+                </p>
+            </div>
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/60 text-center">
+                <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider block mb-0.5">Chave PIX (Fatima de Oliveira)</span>
+                <code class="text-xs font-mono font-bold text-slate-800 select-all block">676.083.886-68</code>
+            </div>
+        </div>
+
+        <!-- CARD 6: Hashtag do Evento -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition duration-300">
+            <div class="w-12 h-12 bg-sky-50 text-sky-600 rounded-xl flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-hashtag"></i>
+            </div>
+            <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Nossa Hashtag</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Ajude-nos a registrar todas as memórias! Ao postar fotos e vídeos nas redes sociais, use a nossa hashtag:<br><br>
+                <span class="text-xs font-bold text-blue-900 bg-blue-50 px-3 py-1.5 rounded-lg inline-block border border-blue-100 tracking-wide">#Geraldo&Fatima2026</span>
+            </p>    
+        </div>
+
+    </div>
+</section>
+
+        <!-- ABA 4: CONFIRMAR PRESENÇA -->
+        <section id="tab-rsvp" class="tab-content hidden py-16 px-4 min-h-[70vh] flex flex-col items-center justify-center">
+            
+            <!-- Sem Link Exclusivo -->
+            <div id="rsvp-no-link" class="text-center max-w-md bg-white p-8 rounded-2xl border border-slate-100 shadow-md">
+                <i class="fa-solid fa-envelope-open-text text-5xl text-blue-900 mb-4"></i>
+                <h3 class="font-serif-title text-2xl text-slate-800 mb-2">Acesso Exclusivo</h3>
+                <p class="text-sm text-slate-500 mb-4">Por favor, acesse utilizando o <b>link exclusivo</b> enviado diretamente pelos noivos.</p>
+            </div>
+
+            <!-- Envelope na Tela (Sem caixa retangular, sem sombras de bloco) -->
+<div id="rsvp-container" class="hidden flex flex-col items-center justify-center w-full bg-transparent border-0 p-0 shadow-none my-6">
+    <div id="envelope-click-area" onclick="openEnvelopeProcess()" class="cursor-pointer transition-transform hover:scale-105 duration-300 text-center group bg-transparent border-0 p-0 shadow-none">
+        
+        <!-- Imagem do Envelope Fechado -->
+        <img id="img-envelope" 
+             src="images/envelope-fechado.png" 
+             alt="Envelope do Convite" 
+             class="w-80 sm:w-96 rounded-xl shadow-2xl mx-auto block origin-center object-cover">
+        
+        <!-- Legenda com ID para controle via JS -->
+        <p id="envelope-hint" class="text-xs font-semibold text-blue-900 mt-5 tracking-widest uppercase flex items-center justify-center gap-2 group-hover:text-amber-600 transition-all duration-300">
+            <i class="fa-regular fa-hand-pointer animate-bounce"></i> Clique no envelope para abrir
+        </p>
+    </div>
+</div>
+
+         <!-- MODAL SOBREPOSTO -->
+<div id="invitation-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    
+    <div class="relative w-full max-w-md min-h-[500px] rounded-3xl shadow-2xl bg-cover bg-center bg-no-repeat p-6 sm:p-8 flex flex-col justify-between border border-white/20 animate-fade-in" style="background-image: url('images/convite-background.png');">
+        
+        <!-- Botão Fechar Modal -->
+        <button onclick="closeRsvpModal()" class="absolute top-4 right-4 text-slate-700 hover:text-slate-900 bg-white/80 hover:bg-white w-8 h-8 rounded-full flex items-center justify-center transition shadow-md z-20">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- Cabeçalho do Convite -->
+        <div class="text-center mt-2">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-slate-600 font-semibold block mb-1">Convite Especial</span>
+            <h4 class="font-cursive text-4xl text-slate-900 font-bold mb-1" id="invite-group-name">Carregando...</h4>
+            <p class="text-xs text-slate-600">Selecione quem irá comparecer ao casamento:</p>
+        </div>
+
+        <!-- Formulário de Presença -->
+        <form id="rsvp-form" onsubmit="submitRSVP(event)" class="space-y-4 my-auto pt-4">
+            <div id="guests-checklist" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+            
+            <!-- Botão 1: Salvar Confirmação -->
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm py-3.5 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-check text-amber-400"></i> Salvar Confirmação
+            </button>
+
+            <!-- Botão 2: Baixar PDF (Novo) -->
+            <button type="button" onclick="downloadInvitePDF()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-file-pdf"></i> Baixar PDF do Convite
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<!-- TEMPLATE OCULTO PARA A GERAÇÃO DO PDF -->
+<div id="pdf-template" class="hidden">
+    <div id="pdf-content" style="width: 600px; height: 850px; background-image: url('images/convite-background.png'); background-size: cover; background-position: center; padding: 60px 40px; box-sizing: border-box; font-family: 'Montserrat', sans-serif; text-align: center; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+        
+        <div>
+            <span style="font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: #475569; display: block; margin-bottom: 10px;">Convidamos você para celebrar o nosso amor</span>
+            <!-- Nome dos Noivos -->
+            <h1 style="font-family: 'Great Vibes', cursive; font-size: 50px; color: #0f172a; margin: 10px 0;">Geraldo & Fatima</h1>
+            <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 14px; color: #334155; margin-bottom: 20px;">"O amor tudo sofre, tudo crê, tudo espera, tudo suporta."</p>
+            
+            <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #64748b; margin-top: 15px;">Convite Especial Para:</div>
+            <!-- Nome da Família / Grupo -->
+            <div id="pdf-group-name" style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: bold; color: #1e3a8a; margin-top: 5px; padding: 6px 16px; background: rgba(255,255,255,0.7); display: inline-block; border-radius: 12px;">
+                Carregando...
+            </div>
+        </div>
+
+        <!-- Detalhes do Evento -->
+        <div style="background: rgba(255, 255, 255, 0.85); border-radius: 16px; padding: 20px; border: 1px solid rgba(226, 232, 240, 0.8);">
+            
+            <!-- Horário & Data -->
+            <div style="margin-bottom: 16px;">
+                <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #b45309; font-weight: bold; display: block;">Data & Horário</span>
+                <span style="font-size: 14px; color: #1e293b; font-weight: 600;">26 de Setembro de 2026 • às 16:00h</span>
+            </div>
+
+            <!-- Local do Casamento (Cerimônia) -->
+            <div style="margin-bottom: 16px;">
+                <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #b45309; font-weight: bold; display: block;">Local da Cerimônia</span>
+                <span style="font-size: 13px; color: #1e293b; font-weight: 600; display: block;">Capela São Judas Tadeu</span>
+                <span style="font-size: 11px; color: #475569; display: block;">Rua João Samuel de Carvalho, nº 330 — Barão de Cocais - MG</span>
+            </div>
+
+            <!-- Local da Festa -->
+            <div>
+                <span style="font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #b45309; font-weight: bold; display: block;">Local da Festa</span>
+                <span style="font-size: 13px; color: #1e293b; font-weight: 600; display: block;">Salão de Festas Capela São Judas Tadeu</span>
+                <span style="font-size: 11px; color: #475569; display: block;">(Anexo à Capela) — Barão de Cocais - MG</span>
+            </div>
+
+        </div>
+
+        <div style="font-size: 11px; color: #64748b; font-style: italic;">
+            Sua presença tornará o nosso grande dia inesquecível!
+        </div>
+    </div>
+</div>
+
+        </section>
+
+<!-- ABA 5: MURAL DE MENSAGENS -->
+<section id="tab-mensagens" class="tab-content hidden pt-28 pb-16 px-4 max-w-3xl mx-auto">
+    
+    <!-- VISÃO 1: CONVIDADO (Apenas Formulário para Envio) -->
+    <div id="guest-message-view">
+        <div class="text-center mb-8">
+            <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">Carinho & Boas Vibrações</span>
+            <h2 class="font-serif-title text-4xl text-blue-900 font-bold mb-3">Deixe seu Recado</h2>
+            <p class="text-sm text-slate-500 max-w-lg mx-auto">Escreva um carinho ou mensagem para os noivos. Ela será entregue diretamente a eles!</p>
+        </div>
+
+        <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-100 shadow-sm">
+            <form onsubmit="sendDBMessage(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Seu Nome / Família</label>
+                    <input type="text" id="msg-author" required placeholder="Ex: Maria e João" class="w-full border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-blue-900 focus:ring-2 focus:ring-blue-900/10 transition">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Sua Mensagem</label>
+                    <textarea id="msg-text" required rows="5" placeholder="Escreva aqui seu carinho para os noivos..." class="w-full border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-blue-900 focus:ring-2 focus:ring-blue-900/10 transition resize-none"></textarea>
+                </div>
+
+                <div id="msg-feedback" class="hidden text-xs text-emerald-600 font-semibold text-center p-3 bg-emerald-50 rounded-xl border border-emerald-100">
+                    ✨ Mensagem enviada aos noivos com sucesso! Muito obrigado pelo carinho.
+                </div>
+
+                <button type="submit" id="btn-send-msg" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold text-xs sm:text-sm py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-amber-400"></i> Enviar aos Noivos
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- VISÃO 2: NOIVOS (Apenas Lista de Leitura) -->
+    <div id="admin-message-view" class="hidden">
+        <div class="text-center mb-8">
+            <span class="text-xs font-semibold text-amber-600 uppercase tracking-widest block mb-1">Exclusivo dos Noivos</span>
+            <h2 class="font-serif-title text-4xl text-blue-900 font-bold mb-3">Mensagens dos Convidados</h2>
+            <p class="text-sm text-slate-500 max-w-lg mx-auto">Confira todos os recados e felicitações deixados para vocês.</p>
+        </div>
+
+        <div id="messages-list-db" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Mensagens do banco de dados são renderizadas aqui -->
+        </div>
+    </div>
+
+</section>
+
+        <!-- ABA 6: PAINEL DOS NOIVOS -->
+        <section id="tab-admin" class="tab-content hidden py-12 px-4 max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 pb-4 border-b border-slate-200 gap-4">
+                <div>
+                    <h2 class="font-serif-title text-3xl text-slate-900 font-bold">Painel de Gestão dos Noivos</h2>
+                    <p class="text-xs text-slate-500 mt-1">Gerencie seus convites, acompanhe as confirmações e compartilhe os links.</p>
+                </div>
+                <span class="bg-amber-100 text-amber-900 border border-amber-200 text-xs px-3 py-1 rounded-full font-medium flex items-center gap-1.5">
+                    <i class="fa-solid fa-crown text-amber-600"></i> Modo Administrador
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block">Total de Grupos</span>
+                        <span class="text-3xl font-bold text-slate-800 mt-1 block" id="stat-invites">0</span>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-50 text-blue-900 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-envelope"></i></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block">Confirmados</span>
+                        <span class="text-3xl font-bold text-emerald-600 mt-1 block" id="stat-confirmed">0</span>
+                    </div>
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-user-check"></i></div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider block">Pendentes</span>
+                        <span class="text-3xl font-bold text-amber-500 mt-1 block" id="stat-pending">0</span>
+                    </div>
+                    <div class="w-12 h-12 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-clock"></i></div>
+                </div>
+            </div>
+
+            <!-- Form de Cadastro -->
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm mb-8">
+                <h3 class="font-serif-title text-xl text-slate-800 font-semibold mb-1">Cadastrar Novo Convite</h3>
+                <p class="text-xs text-slate-500 mb-6">Insira a família/grupo e adicione os membros individualmente.</p>
+                
+                <form onsubmit="addInvite(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nome da Família / Grupo</label>
+                        <input type="text" id="admin-group-name" required placeholder="Ex: Família Silva" class="w-full border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-blue-900 focus:ring-2 focus:ring-blue-900/10 transition">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Membros do Grupo</label>
+                        <div id="guests-inputs-container" class="space-y-2">
+                            <div class="flex items-center gap-2 guest-input-row">
+                                <input type="text" class="guest-member-input w-full border border-slate-200 rounded-xl p-3 text-sm outline-none focus:border-blue-900 focus:ring-2 focus:ring-blue-900/10 transition" placeholder="Nome do Convidado (Ex: Ana)" required>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="addMemberInput()" class="mt-3 text-xs font-semibold text-blue-900 hover:text-blue-700 flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-blue-50 transition">
+                            <i class="fa-solid fa-plus-circle text-amber-500"></i> Adicionar mais um membro
+                        </button>
+                    </div>
+
+                    <div class="flex justify-end pt-4">
+                        <button type="submit" class="bg-blue-900 text-white font-medium text-xs px-6 py-3 rounded-xl hover:bg-blue-800 transition shadow-md flex items-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i> Gerar Convite & Link
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tabela de Convites -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
+                    <h4 class="font-semibold text-sm text-slate-700">Lista de Convites Gerados</h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs text-slate-600">
+                        <thead class="bg-slate-100/70 text-slate-700 uppercase font-semibold text-[11px] tracking-wider border-b border-slate-200/60">
+                            <tr>
+                                <th class="p-4">Família / Grupo</th>
+                                <th class="p-4">Membros & Status</th>
+                                <th class="p-4">Link Exclusivo para Enviar</th>
+                                <th class="p-4 text-right">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+          
+
+<!-- MODAL DE CONFIRMAÇÃO DE EXCLUSÃO -->
+<div id="modal-delete" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl p-6 text-center border border-slate-100 animate-fade-in">
+        <div class="w-16 h-16 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="font-serif-title text-xl font-bold text-slate-800 mb-2">Excluir Convite?</h3>
+        <p class="text-xs text-slate-500 mb-6">Você tem certeza que deseja excluir este convite? Essa ação não poderá ser desfeita.</p>
+        <div class="flex gap-3">
+            <button onclick="closeDeleteModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs py-3 rounded-xl transition">
+                Cancelar
+            </button>
+            <button id="btn-confirm-delete" onclick="confirmDeleteInvite()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs py-3 rounded-xl transition shadow-md">
+                Sim, Excluir
+            </button>
+        </div>
+    </div>
+</div>
+        </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
